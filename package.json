@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "buat-admin": "node --env-file=.env.local scripts/buat-admin.mjs",
+    "reset-sandi": "node --env-file=.env.local scripts/reset-sandi.mjs",
     "impor-siswa": "node --conditions=react-server --experimental-strip-types --env-file=.env.local scripts/impor-siswa.ts",
     "buat-tagihan": "node --conditions=react-server --experimental-strip-types --no-warnings --env-file=.env.local scripts/buat-tagihan.ts",
     "test": "node --test --experimental-strip-types src/lib/*.test.ts"

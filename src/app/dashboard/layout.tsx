@@ -21,7 +21,7 @@ export default async function LayoutDashboard({ children }: { children: React.Re
   const u = await wajib();
   return (
     <div className="min-h-screen md:flex">
-      <aside className="tanpa-cetak border-b bg-[var(--hijau)] text-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:border-0">
+      <aside className="tanpa-cetak border-b bg-[var(--hijau)] text-white md:sticky md:top-0 md:flex md:h-screen md:w-60 md:shrink-0 md:flex-col md:border-0">
         <div className="flex items-center gap-3 p-4">
           <Image src="/logo.png" alt="" width={40} height={40} className="rounded-full bg-white p-0.5" />
           <div className="leading-tight">
@@ -29,14 +29,14 @@ export default async function LayoutDashboard({ children }: { children: React.Re
             <p className="text-xs text-green-100">MTs Al Riyadhul Janah</p>
           </div>
         </div>
-        <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:overflow-visible">
+        <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:min-h-0 md:flex-1 md:flex-col md:overflow-x-hidden md:overflow-y-auto md:pb-4">
           {MENU.filter((m) => m.peran.includes(u.peran)).map((m) => (
             <Link key={m.href} href={m.href} className="shrink-0 rounded-md px-3 py-2 text-sm text-green-50 hover:bg-white/10">
               {m.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden border-t border-white/15 p-4 text-xs md:absolute md:bottom-0 md:block md:w-60">
+        <div className="hidden border-t border-white/15 p-4 text-xs md:block">
           <p className="font-semibold">{u.nama}</p>
           <p className="text-green-100">{labelPeran[u.peran]}</p>
           <form action={keluar} className="mt-2">
